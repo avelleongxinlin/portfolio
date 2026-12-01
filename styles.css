@@ -107,6 +107,7 @@ a { color: inherit; text-underline-offset: .22em; }
 .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .3rem clamp(.65rem, 3vw, 1.5rem); margin-left: auto; }
 .nav-link { font-size: .9rem; font-weight: 600; white-space: nowrap; }
 .theme-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: .45rem;
@@ -121,6 +122,23 @@ a { color: inherit; text-underline-offset: .22em; }
 }
 
 .theme-switch[hidden] { display: none; }
+
+.theme-switch > span:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.theme-switch::before {
+  width: 1.05rem;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset .31rem -.15rem 0 currentColor;
+  content: "";
+}
 
 .theme-track {
   position: relative;
@@ -160,7 +178,10 @@ a { color: inherit; text-underline-offset: .22em; }
 }
 
 .hero-copy > * { animation: intro-rise .75s cubic-bezier(.2, .8, .25, 1) both; }
-.hero-copy h1 { animation: name-rise 1s var(--spring) .09s both; }
+.hero-copy h1 {
+  letter-spacing: -.056em;
+  animation: name-rise 1s var(--spring) .09s both;
+}
 .hero-copy .intro { animation-delay: .29s; }
 .hero-copy .button { animation-delay: .43s; }
 
